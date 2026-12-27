@@ -599,3 +599,33 @@ work is done on, so one has to be made in the browser. Whether it is needed at
 all turns on Q30: the 4,806-row report of the data load is gitignored, so it
 cannot travel inside the tag, and if annexure A.4 means it travels *with* the
 release then a Release with the CSV attached is the way to do it.
+
+## Release 2.0 acceptance points (added on 26 December 2026)
+
+**D69 — The acceptance list is opened as a page, and the Release 2.0 half of it
+stays empty.** [`acceptance-points.md`](acceptance-points.md) is the one page
+that lists acceptance points against their source. The Release 2.0 Requirements
+that the list is meant to cover is filed under Documents in the Team Workspace:
+not in the repository, not on this machine, and not in the BRD either — the BRD's
+text has no "release 2" or "phase 2" in it, and its section 12 reads *"Release
+1.0 will be accepted when"*. So the page carries the ten points that do exist in
+writing, each quoted from BRD section 12 and each against the client's agreement
+of 23 November plus the open question still behind it, and it leaves the Release
+2.0 table as a shape with no rows. The same reasoning as D67: a list whose rows
+were guessed is worse than a list that is visibly short, because a guessed row
+can be ticked off. Q32 and Q33 carry what is needed to finish it — the document
+itself, and whether the ten points of section 12 are carried into Release 2.0
+unchanged, since three of them (2, 8 and 10) are not proved today and a restated
+point keeps them open while a replaced one closes them on paper.
+
+**D70 — The team lead's confirmation is a dated line on the page, not an
+approval held in a thread.** Step 3 of the task asks the lead to confirm nothing
+is missing. Confirming means reading the list against the source document point
+by point, which cannot happen while the source is missing, so nothing is
+recorded as reviewed. What is fixed in advance is where the confirmation lands:
+one line on [`acceptance-points.md`](acceptance-points.md) naming who read it
+and on what date, anything written that carries it in `docs/confirmations/`
+(D66), and any state it moves goes to [`requirements.md`](requirements.md). An
+approval that lives only in a Team Workspace thread is not evidence six weeks
+later, which is the same reason annexure A.4 asks for the decision log to be in
+the repository.

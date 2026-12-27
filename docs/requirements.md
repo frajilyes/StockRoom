@@ -153,6 +153,9 @@ in order.
 
 ## Acceptance (section 12)
 
+The same ten points, each against the client answer or source behind it rather
+than the check in front of it, are listed on [`acceptance-points.md`](acceptance-points.md).
+
 | No. | Acceptance point | State | Proved by |
 | --- | ---------------- | ----- | --------- |
 | 1 | A user from another company cannot see any Kashvi record. | ok | `company:check`: a signed-in administrator of another company gets `404` on the other company's stock, stock card, item record and ledger, and `GET /products?search=` returns the company's own item only. The same file asks for a real Kashvi style and gets `404` |

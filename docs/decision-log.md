@@ -629,3 +629,48 @@ and on what date, anything written that carries it in `docs/confirmations/`
 approval that lives only in a Team Workspace thread is not evidence six weeks
 later, which is the same reason annexure A.4 asks for the decision log to be in
 the repository.
+
+## The `v2.0.0` branch and its environments (added on 28 December 2026)
+
+**D71 — Staging is renamed before it is deployed, because the old name is not
+ours.** `render.yaml` named the web service `stockroom-api-staging`, and the
+hostname that name implies answers on Render today with a one-field health
+reply, Express's default HTML 404 and `x-render-origin-server: Render` — another
+team's app, as section 4 of [`submission.md`](submission.md) suspected on 16
+December. The blueprint on `v2.0.0` therefore names
+`kashvi-stockroom-api-staging` and its database and key-value store to match.
+The new hostname returns `x-render-routing: no-server`, which is how Render
+answers for a name nothing is published under, so it is free as of today. A
+blueprint whose URL belongs to someone else is worse than no blueprint: it
+deploys, and then the address handed to the client shows a stranger's API.
+
+**D72 — The staging build seeds, and the password is asked for at apply
+time.** The build command stopped at `prisma migrate deploy`, so a deployed
+staging database held the schema and no user — nothing to sign in with, which is
+the gap recorded against "live address with a test login per role". The build
+now ends with `npx prisma db seed`; the seed is eight upserts, so repeating it
+on every deploy changes nothing. `SEED_PASSWORD` is declared `sync: false`
+rather than generated, because the team has to know the password it gives the
+client, and a generated one is readable only by whoever opens the dashboard.
+
+**D73 — `.env.example` is committed, because the stack was reproducible only on
+this machine.** `.env` is gitignored and nothing replaced it, so a fresh clone
+could run `docker compose up`, watch both containers go healthy, and still not
+reach step one of the app: `server/env.ts` requires `DATABASE_URL` and throws
+without it. The example carries the development defaults — the same ones
+`docker-compose.yml` falls back to, ports `5442` and `6389` so the containers do
+not collide with a locally installed PostgreSQL or Redis — and placeholders for
+`JWT_SECRET` and `SEED_PASSWORD`. No real secret is in it. `docker-compose.yml`
+also names its project explicitly now: the repository is reached through a
+OneDrive symlink and Compose was inferring the project name, which is what
+container and volume names are built from.
+
+**D74 — The local stack is proved by the app's own health route, not by
+Docker's.** A container healthcheck says `pg_isready` and `redis-cli ping`
+succeeded inside the container; it says nothing about the app's connection
+string, its port mapping or its credentials. `/api/v1/health` runs `SELECT 1`
+through Prisma and opens a socket to Redis for a real `PING`, so
+`{"database":"up","redis":"up"}` is the claim the task asks for. On 28 December,
+from a `docker compose down`, both containers came up healthy in six seconds,
+health answered 200 in 150 ms with both up, and the suite then ran through the
+same two containers: 27 of 27 in `db:check` and 119 of 119 in `api:check`.

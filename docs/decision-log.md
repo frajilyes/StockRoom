@@ -674,3 +674,30 @@ through Prisma and opens a socket to Redis for a real `PING`, so
 from a `docker compose down`, both containers came up healthy in six seconds,
 health answered 200 in 150 ms with both up, and the suite then ran through the
 same two containers: 27 of 27 in `db:check` and 119 of 119 in `api:check`.
+
+## Owner areas for Release 2.0 (added on 29 December 2026)
+
+**D75 — The five areas are scoped against the codebase, and the Name column is
+left blank.** [`owner-areas.md`](owner-areas.md) lists orders, reservations,
+allocation rules, fulfilment, and alerts and emails, each against what it
+actually covers here: orders are nearly built behind the API, reservations have
+the `Hold` table and not one route, and the other three have nothing — alerts
+not even a mail transport, though BullMQ and Redis already carry the stock-load
+job. No name goes in the first column, because none exists to put there:
+`team-phase-1.md` still reads `_to fill in_` for A, B and C, the history has one
+author account, and the team chat where a sign-up would be confirmed is in the
+Team Workspace, which this machine cannot reach. Five invented first names would
+satisfy the task on paper and mislead the only reader the table has — someone
+looking for whom to ask about an area.
+
+**D76 — Five areas against three members is a contradiction the page states
+rather than resolves.** The task asks for one named member per area and every
+member in exactly one area; `team-phase-1.md` describes a team of three. Those
+cannot both hold, so the page sets out the three ways out — the team is bigger
+than three, two people double up, or two areas wait — with what each costs, and
+proposes a split mapped onto roles A, B and C instead of onto unnamed people.
+The pairings follow the dependency order, which is the part that is not
+negotiable: allocation rules need reservations to exist, fulfilment needs
+allocation rules, and alerts sit on top of all three. Q36 asks for the names and
+the team's size, Q37 whether the five areas are the client's words or ours,
+and Q38 which mail transport the alerts area may use.

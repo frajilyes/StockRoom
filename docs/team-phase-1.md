@@ -9,6 +9,11 @@
 
 > Team of 3 people, with a frontend / backend split.
 > Replace A, B and C with real first names in the table below.
+>
+> **Release 2.0 splits the work differently.** The five owner areas — orders,
+> reservations, allocation rules, fulfilment, alerts and emails — are in
+> [`owner-areas.md`](owner-areas.md), and they carry no names either, for the
+> same reason this table does not.
 
 | Code | Name | Role |
 | ---- | ---- | ---- |

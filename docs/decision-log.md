@@ -701,3 +701,39 @@ negotiable: allocation rules need reservations to exist, fulfilment needs
 allocation rules, and alerts sit on top of all three. Q36 asks for the names and
 the team's size, Q37 whether the five areas are the client's words or ours,
 and Q38 which mail transport the alerts area may use.
+
+## The Phase 2 design update (added on 29 December 2026)
+
+**D77 — The design update is written in full and the approval record is left
+empty.** [`design-update-phase-2.md`](design-update-phase-2.md) covers the five
+owner areas down to the columns each new table needs, what deliberately does not
+change, five measurable targets to agree, and the risks. What it does not carry
+is an approval: the BRD's client contact is *"Nikhil Jain, through the Team
+Workspace"*, a channel this machine cannot reach, and the only addresses in the
+repository are the `@kashvi.example` placeholders in the seed. So the record in
+section 8 has the files linked, the channel named and the designation filled from
+BRD section 16, and the name and date cells blank. A logged approval that no
+reply supports is the one entry in this project that would be worth less than
+nothing: it is the thing a client is most likely to check, and the easiest to
+disprove.
+
+**D78 — Phase 2 is additive, and allocation rules stay read-only.** The ledger
+was frozen at the end of milestone 1 and 27 checks are the reason its figures are
+trusted, so every Phase 2 change is an additive migration: a nullable
+`cost_price`, a `SHORT_CLOSED` status, routes over the `Hold` table that already
+exists, and new tables for rules, fulfilment and the outbox. Allocation rules are
+the one area that invites clever writes — a rule that picks a source site could
+easily be built as a movement — so they are specified as data read before a
+movement is written, never as a writer. Reservations are enforced where stock
+leaves, in the movement service, because that is the single point of passage all
+four flows already go through.
+
+**D79 — Alerts go through an outbox, and the transport is not chosen.** Every
+message is a row written in the same transaction as the event that caused it,
+then sent by a worker, with `QUEUED`, `SENT` or `FAILED` and the error kept. Two
+reasons. Nothing is sent and forgotten, which matters because `hold` carries real
+customer names and phone numbers and staging must not mail them (Q38). And the
+expiry sweep and the outbox worker are the first things in this project that have
+to run when nobody is looking, which the free Render plan cannot promise — a
+sleeping service releases holds late and delivers alerts in a batch, so the plan
+or the design has to give.

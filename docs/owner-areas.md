@@ -14,6 +14,10 @@
 
 ## The five areas
 
+What each area changes in the data model and the API is in
+[`design-update-phase-2.md`](design-update-phase-2.md), which is the design this
+split carries.
+
 One row per area, as the task asks. The scope column is what the area covers in
 **this** codebase, so that signing up for a row means knowing what is in it.
 

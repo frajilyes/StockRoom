@@ -157,29 +157,12 @@ a better number.
 
 ## 6. The note to send
 
-Short enough to read on a phone, to **Nikhil Jain, Retail Operations Manager**,
-in the Team Workspace, in a thread of its own so the reply is findable.
-
-> **Phase 2 design update — approval requested**
->
-> Mr Jain,
->
-> The Phase 2 design update is in the repository at
-> `docs/design-update-phase-2.md`. It covers the five areas of Phase 2 —
-> orders, reservations, allocation rules, fulfilment, alerts and emails — and
-> sets out what changes in the data model and the API, what deliberately does
-> not change, five measurable targets to agree, and the risks.
->
-> Two things in it need your decision rather than our proposal: which mail
-> transport the alerts may use, and whether anything may be sent from the
-> staging environment, where real customer names and numbers sit in the
-> reservation table.
->
-> Could you reply in writing with your approval, or with what you want changed,
-> **by [day 3 date]**? A written reply is what we log against the design, so a
-> line in this thread is enough.
->
-> [Team member name], for the project team
+Ready to paste, in [`client-note-phase-2-design.md`](client-note-phase-2-design.md):
+to **Nikhil Jain, Retail Operations Manager**, in the Team Workspace, in a thread
+of its own so the reply is findable. Dated for a reply by **end of Thursday 31
+December 2026** — day 1 being the day it is sent, the first reading in section 7.
+Signed for the only account in the history; the name is the one thing in it to
+check before sending (Q36).
 
 ## 7. The day-3 clock
 
@@ -212,7 +195,8 @@ nothing has been sent and nothing has been approved.
 | **Client's name** | _empty — awaiting the reply_ |
 | **Designation** | Retail Operations Manager, Kashvi Apparel Retail (BRD section 16, who signs for Kashvi) |
 | **Approval date** | _empty — awaiting the reply_ |
-| **Sent on** | _not sent_ |
+| **Sent on** | _not sent_ — the note is ready in [`client-note-phase-2-design.md`](client-note-phase-2-design.md) |
+| **Reply requested by** | end of Thursday 31 December 2026, counting day 1 as the day it is sent (Q40) |
 | **Channel** | Team Workspace thread, as the BRD's client contact line requires |
 | **Where the reply is kept** | the text copied into this section, and the original into [`docs/confirmations/`](confirmations/) (D66) |
 
